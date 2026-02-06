@@ -1,0 +1,15 @@
+042585258896.dkr.ecr.ap-south-1.amazonaws.com/progpt/staging/embedding-lambda:latest
+
+
+
+# build 
+docker buildx build \
+  --no-cache \
+  --provenance=false \
+  -f Dockerfile \
+  -t 042585258896.dkr.ecr.ap-south-1.amazonaws.com/progpt/staging/embedding-lambda:latest \
+  .
+
+
+
+## build and push::

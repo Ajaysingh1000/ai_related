@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <style>
+            body {
+                background-color: #f0f0f0;
+                height: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .email-container {
+                width: 99%;
+                background-color: #ffffff;
+                border-radius: 5px;
+                border: 1px solid rgba(52, 47, 47, 0.107);
+            }
+
+            .header img {
+                width: 100%;
+                height: auto;
+            }
+
+            .content {
+                padding: 2rem 3rem;
+            }
+
+            .main-heading {
+                margin: 1rem 0;
+                color: #2C293C;
+                font-size: 18px;
+                font-style: normal;
+                font-weight: 800;
+                line-height: normal;
+            }
+
+            .common-family {
+                font-family: 'Mulish', sans-serif;
+            }
+
+            .sign-heading {
+                color: #596571;
+                font-size: 16px;
+                font-style: normal;
+                line-height: normal;
+            }
+
+            .gpt-heading {
+                color: #500080;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: normal;
+            }
+
+            .sub_text {
+                margin-top: 1rem;
+                color: #596571;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: normal;
+            }
+
+            .verify-button a {
+                margin: 2rem 0;
+                text-decoration: none;
+                border-radius: 4px;
+                background: #500080;
+                color: #FFF;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 800;
+                line-height: 20px;
+                padding: 15px 45px;
+                display: inline-block;
+            }
+
+            .footer-text p {
+                color: #2C293C;
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 20px;
+            }
+
+            /* Added styles */
+            .content ul {
+                margin-top: 1rem;
+                /* Margin on ul */
+                padding-left: 1.5rem;
+                /* Optional: adjust as needed */
+            }
+
+            .content ul li {
+                margin-bottom: 0.5rem;
+                /* Space between list items */
+            }
+
+            .content ul li span.bold {
+                font-weight: bold;
+                /* Bold for Role text */
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="email-container">
+            <div class="header">
+                <img src="https://s3.ap-south-1.amazonaws.com/images-progpt.biz/verify_email.png" alt="static image">
+            </div>
+            <div class="content">
+                <p class="main-heading common-family">Dear Admin,</p>
+                <table class="mid-content" width="100%" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td class="text common-family">
+                            <p class="sign-heading">
+                                We have received a new model request submission from a user through the platform. Please
+                                find the details below for your review and action.
+                            </p>
+                           
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="verify-button common-family">
+                            <ul>
+                                <li><span class="bold">Organization Name:</span> {{organization_name}}</li>
+                                <li><span class="bold">Organization Id</span> {{organization_id}}</li>
+                                <li><span class="bold">Requested Model:</span> {{model_name}}</li>
+                                <li><span class="bold">Date Submitted:</span> {{submission_date}}</li>
+                                <li><span class="bold">Username:</span> {{username}}</li>
+                                <li><span class="bold">UserEmail:</span> {{user_email}}</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="common-family">
+                            <p class="sub_text">The request is currently in Pending Review. Please proceed with the review and update the status accordingly.
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="common-family">
+                            <p class="sub_text">Thank you for your attention to this request!
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p class="sign-heading common-family">Best Regards,</p>
+                            <div class="sign-heading common-family">Team Ozoo</div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </body>
+
+</html>

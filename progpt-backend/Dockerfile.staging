@@ -1,0 +1,46 @@
+# Use an official Python runtime as the base image
+# FROM python:3.10.12
+FROM 042585258896.dkr.ecr.ap-south-1.amazonaws.com/python3:3.10.12
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Set the working directory in the container
+WORKDIR /progpt-backend
+
+# Copy the requirements file to the working directory
+COPY requirements.txt .
+
+# Install the project dependencies
+# RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the project code to the working directory
+COPY . .
+
+# create a log folder to save crontab logs
+RUN mkdir -p .logs media
+
+# Expose
+# VOLUME [ "/db_data", "/staticfiles", "/media"]
+
+# RUN python manage.py collectstatic
+
+EXPOSE 80
+EXPOSE 8080
+
+RUN apt-get update && apt-get install -y curl wget unzip curl gnupg2 libnss3 libgconf-2-4 libasound2 fonts-liberation libappindicator3-1 xdg-utils tesseract-ocr libtesseract-dev libleptonica-dev libgl1-mesa-glx ffmpeg libsm6 libxext6 libgl1 cron poppler-utils libpoppler-cpp-dev pkg-config python3-poppler-qt5 libpoppler-qt5-dev supervisor pdftk-java postgresql-client libgtk-4-1 libgraphene-1.0-0 woff2 libavif15 libharfbuzz-icu0 libenchant-2-2 libsecret-1-0 libhyphen0 libmanette-0.2-0 gstreamer1.0-libav gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
+RUN apt-get install -y --no-install-recommends nodejs
+RUN apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN pip install nltk==3.9.1
+
+RUN python3 -c "import nltk; nltk.download('averaged_perceptron_tagger_eng'); nltk.download('punkt_tab')"
+
+RUN npm install playwright@1.52.0
+RUN npx playwright install --with-deps
+
+# Install uv/uvx for MCP server
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"

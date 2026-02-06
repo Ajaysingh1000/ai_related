@@ -1,0 +1,50 @@
+version: 0.2
+
+env:
+  variables:
+    IMAGE_TAG: "latest"
+
+phases:
+  pre_build:
+    commands:
+      - echo "Logging in to Amazon ECR..."
+      - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
+      - if [ $? -ne 0 ]; then echo "ECR login failed"; exit 1; fi
+
+  build:
+    commands:
+      - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - COMMIT_IMAGE_TAG=${COMMIT_HASH:=latest}
+      - REPOSITORY_URL=$REPOSITORY_URI/progpt/${ENVIRONMENT}
+      - echo ${REPOSITORY_URL}
+      - echo "Building Docker image"
+      - docker build -t progpt -f Dockerfile.${ENVIRONMENT} .
+      - echo "Tag Docker image (with github sha)"
+      - docker tag progpt:latest ${REPOSITORY_URL}:$COMMIT_HASH
+      - echo "Push Docker image (with github sha)"
+      - docker push ${REPOSITORY_URL}:$COMMIT_HASH
+      - echo "Tag Docker image"
+      - docker tag progpt:latest ${REPOSITORY_URL}:latest
+      - echo "Push Docker image"
+      - docker push ${REPOSITORY_URL}:latest
+
+  post_build:
+    commands:
+      - echo "Docker images pushed to ECR"
+      - echo "Writing image definitions file..."
+      - REPOSITORY_URL=$REPOSITORY_URI/progpt/${ENVIRONMENT}
+      - |
+        cat <<EOF > $BuildFileName
+        [{"name":"$ProGPTService","imageUri":"${REPOSITORY_URL}:latest"}]
+        EOF
+      - cat $BuildFileName
+      # - |
+      #   cat <<EOF > $BuildFileName2
+      #   [{"name":"$WorkerService","imageUri":"${REPOSITORY_URL}:latest"}]
+      #   EOF
+      # - cat $BuildFileName2
+ 
+artifacts:
+  files:
+    - $BuildFileName
+    # - $BuildFileName2

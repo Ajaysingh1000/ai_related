@@ -1,0 +1,25 @@
+# Add orm layer
+# 
+PyPDF2==3.0.1
+# boto3==1.37.0
+Django==5.2.2
+psycopg2-binary==2.9.9
+python-dotenv==1.1.0
+requests==2.32.4
+
+
+
+boto3==1.38.38
+botocore==1.38.38
+Django==5.2.2
+langchain-openai==0.3.16
+langchain-community==0.3.23
+tiktoken==0.7.0
+psycopg2-binary==2.9.9
+python-dotenv==1.1.0
+cryptography==45.0.4
+beautifulsoup4==4.13.4
+lxml>=4.9.3,<5.5
+pycryptodome==3.15.0
+channels==4.2.2
+channels-redis==4.2.1

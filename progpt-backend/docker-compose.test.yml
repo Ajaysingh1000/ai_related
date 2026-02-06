@@ -1,0 +1,66 @@
+services:
+  backend-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    entrypoint: [ "sh", "./.scripts/prod.sh" ]
+    restart: on-failure
+    container_name: backend-test-app
+    volumes:
+      - /home/progpt/test_backend/staticfiles:/progpt-backend/staticfiles/
+      - /home/progpt/test_backend/media:/progpt-backend/media/
+      - /home/progpt/test_backend/logs:/progpt-backend/.logs/
+      - /home/progpt/test_backend/venv:/progpt-backend/venv
+    networks:
+      - internal
+    env_file:
+      - stack.env
+    platform: linux/amd64
+    ports:
+      - ${APP_PORT}:80
+    depends_on:
+      - redis
+
+    deploy:
+      resources:
+        limits:
+          memory: 5G
+          cpus: '1'
+
+  backend-test-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: backend-test-worker
+    entrypoint: [ "sh", "./.scripts/worker.sh" ]
+    restart: on-failure
+    env_file:
+      - stack.env
+    volumes:
+      - /home/progpt/test_backend/staticfiles:/progpt-backend/staticfiles/
+      - /home/progpt/test_backend/media:/progpt-backend/media/
+      - /home/progpt/test_backend/logs:/progpt-backend/.logs/
+      - /home/progpt/test_backend/venv:/progpt-backend/venv
+    networks:
+      - internal
+    platform: linux/amd64
+    depends_on:
+      - backend-test
+      - redis
+
+  redis:
+    image: redis:alpine
+    container_name: backend-test-redis
+    networks:
+      - internal
+    ports:
+      - ${REDIS_QUEUE_PORT}:6379
+    restart: always
+    volumes:
+      - /home/progpt/test_backend/redis:/data
+
+networks:
+  internal:
+    external: true
+    name: backend-network
+    driver: bridge

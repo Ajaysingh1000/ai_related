@@ -1,0 +1,243 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Django",
+      "type": "debugpy",
+      "request": "launch",
+      "args": [
+        "runserver",
+      ],
+      "django": true,
+      "autoStartBrowser": false,
+      "program": "${workspaceFolder}/manage.py"
+    },
+    {
+      "name": "Orchestration Worker",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "./venv/bin/celery",
+      "args": [
+        "-A",
+        "progpt_backend",
+        "worker",
+        "-Q",
+        "orchestrator_queue",
+        "--concurrency=1",
+        "-n",
+        "orchestrator@%h",
+        "--loglevel=INFO",
+        "--pool=solo"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "justMyCode": false
+    },
+    {
+      "name": "Chunk Worker",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "./venv/bin/celery",
+      "args": [
+        "-A",
+        "progpt_backend",
+        "worker",
+        "-Q",
+        "chunk_queue",
+        "--concurrency=1",
+        "-n",
+        "chunkworker@%h",
+        "--loglevel=INFO",
+        "--pool=solo"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "justMyCode": false
+    },
+    {
+      "name": "Crawler Worker",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "./venv/bin/celery",
+      "args": [
+        "-A",
+        "progpt_backend",
+        "worker",
+        "-Q",
+        "crawler_queue",
+        "--concurrency=1",
+        "-n",
+        "crawlworker@%h",
+        "--loglevel=INFO",
+        "--pool=solo"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "justMyCode": false
+    },
+    {
+      "name": "Embeddings Worker",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "./venv/bin/celery",
+      "args": [
+        "-A",
+        "progpt_backend",
+        "worker",
+        "-Q",
+        "embeddings_queue",
+        "--concurrency=1",
+        "-n",
+        "embeddingsworker@%h",
+        "--loglevel=INFO",
+        "--pool=solo",
+        "--prefetch-multiplier=5"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "justMyCode": false,
+    },
+    {
+      "name": "Django Container",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "/usr/local/bin/python",
+      "program": "/app/manage.py",
+      "args": [
+              "runserver",
+              "0.0.0.0:8000"
+          ],
+      "justMyCode": false,
+      "django": true,
+      "console": "integratedTerminal",
+      "env": {
+              "DJANGO_SETTINGS_MODULE": "progpt_backend.settings"
+          }
+
+    },
+    {
+      "name": "Orchestrator Container",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "/usr/local/bin/python",
+      "program": "/usr/local/bin/celery",
+      "args": [
+        "-A",
+        "progpt_backend",
+        "worker",
+        "-Q",
+        "orchestrator_queue",
+        "--concurrency=1",
+        "-n",
+        "orchestrator@%h",
+        "--loglevel=INFO"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "justMyCode": false,
+    },
+    {
+      "name": "Chunk Worker Container",
+      "type": "debugpy",
+      "request": "launch",
+      "python":  "/usr/local/bin/python",
+      "program": "/usr/local/bin/celery",
+      "args": [
+        "-A",
+        "progpt_backend",
+        "worker",
+        "-Q",
+        "chunk_queue",
+        "--concurrency=1",
+        "-n",
+        "chunkworker@%h",
+        "--loglevel=INFO"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "justMyCode": false,
+    },
+    {
+      "name": "Crawler Worker Container",
+      "type": "debugpy",
+      "request": "launch",
+      "python":  "/usr/local/bin/python",
+      "program": "/usr/local/bin/celery",
+      "args": [
+        "-A",
+        "progpt_backend",
+        "worker",
+        "-Q",
+        "crawler_queue",
+        "--concurrency=1",
+        "-n",
+        "crawlworker@%h",
+        "--loglevel=INFO",
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "justMyCode": false,
+    },
+    {
+      "name": "Embeddings Worker Container",
+      "type": "debugpy",
+      "request": "launch",
+      "python":  "/usr/local/bin/python",
+      "program": "/usr/local/bin/celery",
+      "args": [
+        "-A",
+        "progpt_backend",
+        "worker",
+        "-Q",
+        "embeddings_queue",
+        "--concurrency=1",
+        "-n",
+        "embeddingsworker@%h",
+        "--loglevel=INFO",
+        "--pool=solo",
+        "--prefetch-multiplier=5"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "justMyCode": false,
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run Django and Celery",
+      "configurations": [
+        "Django",
+        "Orchestration Worker",
+        "Chunk Worker",
+        "Crawler Worker",
+        "Embeddings Worker"
+      ]
+    },
+    {
+      "name": "Debug All Containers",
+      "configurations": [
+        "Django Container",
+        "Orchestrator Container",
+        "Chunk Worker Container",
+        "Crawler Worker Container",
+        "Embeddings Worker Container"
+      ]
+    }
+  ]
+}

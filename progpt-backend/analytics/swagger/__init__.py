@@ -1,0 +1,1 @@
+from .analytics_schema import response_report_view_schema

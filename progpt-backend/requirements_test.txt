@@ -1,0 +1,52 @@
+# Core Django & DRF
+Django>=4.2,<5.0
+djangorestframework>=3.14
+
+# Database
+psycopg[binary]>=3.1  # PostgreSQL driver for CI
+
+# Testing Framework
+pytest>=7.4
+pytest-django>=4.5
+pytest-cov>=4.1
+
+# Test Utilities
+factory-boy>=3.3
+pytest-factoryboy>=2.6
+freezegun>=1.2
+
+# Vector Database (from your chatbot models)
+pgvector>=0.2.0
+
+# Cryptography (from your projects models)
+cryptography>=41.0
+
+# Time utilities (used across your models and tests)
+python-dateutil>=2.8
+
+# UUID support (already in Python stdlib but explicit for clarity)
+# uuid - built-in module
+
+# Mock utilities for testing
+mock==5.2.0  # For advanced mocking (though unittest.mock is built-in)
+
+# Optional: If you need to test API responses more thoroughly
+requests>=2.31  # For APIClient testing if needed
+
+# Optional: If you're testing with different timezones extensively
+pytz>=2023.3
+celery==5.4.0
+django-cors-headers==4.4.0
+# psycopg==3.1.19
+python-dotenv==1.0.1
+sentry-sdk==2.0.1
+
+
+djangorestframework-simplejwt==5.3.1
+tiktoken==0.9.0
+psycopg2-binary==2.9.9
+psutil==5.9.8
+langchain-community==0.3.23
+django-celery-results==2.5.1
+langchain-openai==0.3.16
+requests==2.32.3

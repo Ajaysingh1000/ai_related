@@ -1,0 +1,134 @@
+[
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 10,
+        "fields":{
+            "name": "OpenAI GPT-4.o Preview",
+            "provider": "OpenAI",
+            "model":"gpt-4o",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":""
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk":11,
+        "fields":{
+            "name": "OpenAI GPT-4.o Mini",
+            "provider": "OpenAI",
+            "model":"gpt-4o-mini",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":""
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 12,
+        "fields":{
+            "name": "OpenAI GPT-o.1 Preview",
+            "provider": "OpenAI",
+            "model":"o1-preview",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":""
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 13,
+        "fields":{
+            "name": "OpenAI GPT-o.1 Mini",
+            "provider": "OpenAI",
+            "model":"o1-mini",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":""
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 20,
+        "fields":{
+            "name": "Azure OpenAI GPT-4.o Preview",
+            "provider": "Azure",
+            "model":"gpt-4o",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":"2024-08-01-preview"
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 21,
+        "fields":{
+            "name": "Azure OpenAI GPT-4.o Mini",
+            "provider": "Azure",
+            "model":"gpt-4o-mini",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":"2024-08-01-preview"
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 30,
+        "fields":{
+            "name": "Titan Text G1 - Express",
+            "provider": "Bedrock",
+            "model":"amazon.titan-text-express-v1",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":"ap-south-1"
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 40,
+        "fields":{
+            "name": "Claude 3 Sonnet",
+            "provider": "Anthropic",
+            "model":"claude-3-sonnet-20240229",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":""
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 41,
+        "fields":{
+            "name": "Claude 3.5 Haiku",
+            "provider": "Anthropic",
+            "model":"claude-3-5-haiku-20241022",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":""
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 42,
+        "fields":{
+            "name": "Claude 3.5 Sonnet",
+            "provider": "Anthropic",
+            "model":"claude-3-5-sonnet-20241022",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":""
+        }
+    },
+    {
+        "model": "accounts.ModelDetails",
+        "pk": 43,
+        "fields":{
+            "name": "Claude 3 Opus",
+            "provider": "Anthropic",
+            "model":"claude-3-opus-20240229",
+            "api_key": "",
+            "endpoint": "",
+            "api_version":""
+        }
+    }
+]

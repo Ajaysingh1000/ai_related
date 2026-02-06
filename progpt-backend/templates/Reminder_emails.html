@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <style>
+            body {
+                background-color: #f0f0f0;
+                height: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .email-container {
+                width: 99%;
+                background-color: #ffffff;
+                border-radius: 5px;
+                border: 1px solid rgba(52, 47, 47, 0.107);
+            }
+
+            .header img {
+                width: 100%;
+                height: auto;
+            }
+
+            .common-family {
+                font-family: 'Mulish', sans-serif;
+            }
+
+            .main-heading {
+                color: #500080;
+                font-size: 18px;
+                font-style: normal;
+                font-weight: 800;
+                line-height: 124.094%;
+                /* 22.337px */
+            }
+
+
+            .user-details {
+                color: #596571;
+                font-style: normal;
+                line-height: 14px;
+                margin-top: 1rem;
+            }
+
+            .user-name {
+                font-size: 16px;
+                font-weight: 600;
+                padding: 0 3rem;
+
+            }
+
+            .user-info {
+                margin-top: 1rem;
+                color: #596571;
+                font-size: 14px;
+                font-weight: 400;
+                padding: 0 3rem;
+            }
+
+            .details {
+                background: #F9F9FB;
+            }
+
+            .points-heading {
+                color: #596571;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 800;
+                line-height: normal;
+            }
+
+            .center-data-padding {
+                padding: 1rem 5rem;
+
+            }
+
+            .points {
+                color: #596571;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 140%;
+            }
+
+            .last-para {
+                color: #596571;
+
+            }
+
+            .branding-para {
+                color: #500080;
+            }
+
+            .bottom-section {
+                padding: 2rem 0rem;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="email-container">
+            <div class="header">
+                <img src="https://s3.ap-south-1.amazonaws.com/images-progpt.biz/verify_email.png" alt="static image">
+            </div>
+            <div class="content">
+                <table class="mid-content" width="100%" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td class="main-heading common-family" align="center">
+                            <p>{{description.heading}}</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="common-family" >
+                            <div class="user-details">
+                                <p class="user-name">Hi {{username}}</p>
+                                <p class="user-info"> {{description.plan_name}}</p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p class="user-info common-family last-para">{{description.para}}</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p class="user-info common-family last-para">If you need help or have questions, contact us.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p class="user-info common-family last-para">Thanks for being with us!</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="common-family">
+                            <div class="bottom-section">
+                                <div class="user-name common-family last-para">Best Regards,</div>
+                                <div class="user-name common-family branding-para">Team Ozoo</div>
+                            </div>
+
+                        </td>
+                </table>
+            </div>
+        </div>
+    </body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Lead Report Notification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Mulish', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .header img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .content {
+            padding: 25px 30px;
+        }
+
+        .title {
+            color: #500080;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .paragraph {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .note {
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+
+        .highlight {
+            color: #500080;
+            font-weight: 700;
+        }
+
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header Image -->
+        <div class="header">
+            <img src="https://s3.ap-south-1.amazonaws.com/images-progpt.biz/verify_email.png" alt="ProGPT Email Banner" />
+        </div>
+
+        <!-- Email Content -->
+        <div class="content">
+            <p class="paragraph">Hi Team,</p>
+            <p class="paragraph">Hope you're doing well.</p>
+            <p class="paragraph">Please find attached latest leads acquired by the Ozoo Agent {{agent_name}} in {{time_period}}.</p>
+            <p class="paragraph">Kindly review and take the necessary follow-up actions.</p>
+            <p class="note">Let us know if you need any further details.</p>
+            <!-- Signature -->
+            <div class="signature">
+                <p>Best Regards,<br>
+                Team <span class="highlight">Ozoo</span></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

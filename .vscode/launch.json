@@ -1,0 +1,69 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Crawler Lambda App",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/progpt-knowledge-processors/Crawler_lambda/app.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "pythonPath": "/home/ajay/Desktop/progpt/progpt-knowledge-processors/venv/bin/python",
+            "envFile": "${workspaceFolder}/progpt-knowledge-processors/.env"
+        },
+         {
+            "name": "Python Debugger: Crawler Lambda App",
+            "type": "python",
+            "request": "launch",
+            "program": "/home/ajay/Desktop/progpt/progpt-backend/mcp_server/servers/s3_tables_server.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "pythonPath": "/home/ajay/Desktop/progpt/progpt-backend/mcp-new/bin/python3.10",
+            "envFile": "${workspaceFolder}/progpt-knowledge-processors/.env"
+        },
+        {
+            "name": "Python Debugger: Django",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/progpt-backend/manage.py",
+            "args": [
+                "runserver",
+                "0.0.0.0:8000"
+            ],
+            "console": "integratedTerminal",
+            "django": true,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "justMyCode": false,
+            "pythonPath": "/home/ajay/Desktop/progpt/progpt-backend/venv/bin/python3.10"
+        },
+        {
+            "name": "Debug JS File",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/app.js",
+            "skipFiles": [
+                "<node_internals>/**"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Launch Chrome for Frontend",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "Python Debugger: Python File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/ajay/Desktop/progpt/progpt-backend/mcp_server/servers/s3_tables_server.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "pythonPath": "/home/ajay/Desktop/progpt/progpt-backend/mcp-new/bin/python3.10",
+            // "envFile": "${workspaceFolder}/progpt-knowledge-processors/.env"
+        }
+    ]
+}

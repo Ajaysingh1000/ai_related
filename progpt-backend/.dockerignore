@@ -1,0 +1,9 @@
+*.env
+.venv
+.github
+.vscode
+media
+staticfiles
+docker-compose.*
+README.md
+review_prs.py

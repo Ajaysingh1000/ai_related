@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <style>
+            body {
+                background-color: #f0f0f0;
+                height: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .email-container {
+                width: 99%;
+                background-color: #ffffff;
+                border-radius: 5px;
+                border: 1px solid rgba(52, 47, 47, 0.107);
+            }
+
+            .header img {
+                width: 100%;
+                height: auto;
+            }
+
+            .content {
+                padding:2rem 3rem;
+            }
+
+            .main-heading {
+                margin: 1rem 0;
+                color: #2C293C;
+                font-size: 18px;
+                font-style: normal;
+                font-weight: 800;
+                line-height: normal;
+            }
+
+            .common-family {
+                font-family: 'Mulish', sans-serif;
+            }
+
+
+            .sign-heading {
+                color: #596571;
+                font-size: 16px;
+                font-style: normal;
+                line-height: normal;
+            }
+
+            .gpt-heading {
+                color: #500080;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: normal;
+            }
+
+            .sub_text {
+                margin-top: 1rem;
+                /* Adjust the margin as needed */
+                color: #596571;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: normal;
+            }
+
+            .verify-button a {
+                margin:2rem 0;
+                text-decoration: none;
+                border-radius: 4px;
+                background: #500080;
+                color: #FFF;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 800;
+                line-height: 20px;
+                padding: 15px 45px;
+                display: inline-block;
+            }
+
+            .footer-text p {
+                color: #2C293C;
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 20px;
+            }
+
+           
+        </style>
+    </head>
+
+    <body>
+        <div class="email-container">
+            <div class="header">
+                <img src="https://s3.ap-south-1.amazonaws.com/images-progpt.biz/verify_email.png" alt="static image">
+            </div>
+            <div class="content">
+                <p class="main-heading common-family">Dear {{username}},</p>
+                <table class="mid-content" width="100%" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td class="text common-family">
+                            <p class="sign-heading">{{description.welcome_heading}}<span class="gpt-heading"> {{description.brand_name}}</span>
+                                {% if email_type == 'Forgot'%}
+                                account associated with this email address.
+                                {% endif%}
+                            </p>
+                            <p class="sub_text">{{description.first_heading}}</p>
+                            {% if email_type == 'Forgot'%}
+                            <p class="sub_text">To reset your password, please click on the link below:</p>
+                            {% endif%}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="verify-button common-family" align="center">
+                            <a href="{{url_link}}">
+                                {% if email_type == 'Forgot' %}
+                                Reset Password
+                                {% else %}
+                                Verify Email
+                                {% endif %}
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="common-family">
+                            <p class="sub_text">{{description.second_heading}}</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="common-family">
+                            <p class="sub_text">{{description.third_heading}}</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+
+                            <p class="sign-heading common-family">Best Regards,</p>
+                            <div class="sign-heading common-family">Team Ozoo</div>
+                          
+                        </td>
+
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </body>
+
+</html>

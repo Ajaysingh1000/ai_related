@@ -1,0 +1,72 @@
+services:
+  sqs:
+    image: "softwaremill/elasticmq-native:latest"
+    ports:
+      - "9324:9324"
+      - "9325:9325"
+    restart: always
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: postgres-progpt
+    restart: always
+    hostname: postgres
+    volumes:
+      - ./progpt_backend/sql:/docker-entrypoint-initdb.d
+      - db_data_pg_16:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=${DATABASE_USER}
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+      - Listen_Address=*
+    ports:
+      - ${DATABASE_PORT}:5432
+    networks:
+      - internal
+    env_file:
+      - .env
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin-progpt
+    restart: always
+    depends_on:
+      - postgres
+    ports:
+      - ${PGADMIN_DEFAULT_PORT}:80
+      ## you can change pgAdmin default username/password with below environment variables
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    networks:
+      - internal
+    env_file:
+      - .env
+
+  nlm_ingestor:
+    image: ghcr.io/nlmatics/nlm-ingestor:latest
+    ports:
+      - "5010:5001"
+    restart: unless-stopped
+    env_file:
+      - .env
+
+  redis:
+    image: redis:alpine
+    container_name: redis-progpt-ws
+    restart: always
+    ports:
+      - ${REDIS_PORT_WS}:6379
+    volumes:
+      - redis_data:/data
+
+
+
+volumes:
+  db_data:
+  redis_data:
+  db_data_pg_16:
+
+
+networks:
+  internal:
+    driver: bridge

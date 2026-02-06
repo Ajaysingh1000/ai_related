@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ platform_name }} - User Invitation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .email-container {
+            width: 99%;
+            background-color: #ffffff;
+            border-radius: 5px;
+            border: 1px solid rgba(52, 47, 47, 0.107);
+        }
+
+        .header img {
+                width: 100%;
+                height: auto;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+        }
+        .content {
+            padding: 40px 30px;
+            background-color: #ffffff;
+        }
+        .content h2 {
+            color: #500080;
+            margin-top: 0;
+            font-size: 24px;
+        }
+        .user-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #500080;
+        }
+        .user-info h3 {
+            margin-top: 0;
+            color: #500080;
+        }
+        .user-info p {
+            margin: 8px 0;
+        }
+        .activation-button {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #500080;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #500080;
+        }
+        .activation-link {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            word-break: break-all;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+        .footer p {
+            margin: 5px 0;
+            font-size: 12px;
+            color: #6c757d;
+        }
+        .role-badge {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://s3.ap-south-1.amazonaws.com/images-progpt.biz/verify_email.png" alt="static image">
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <h2>Hello {{ username|default:"User" }}!</h2>
+            
+            {% if password %}
+            <!-- New User Invitation -->
+            <p>Great news! You've been invited to join <strong>{{ organization_name }}</strong> as a user.</p>
+            
+            <p>To get started, you'll need to activate your account by clicking the button below:</p>
+
+            <!-- Activation Button -->
+            <div class="activation-button">
+                <a href="{{ url_link }}" class="btn">Activate Your Account</a>
+            </div>
+
+            <!-- Manual Link -->
+            <p>If the button doesn't work, you can copy and paste this link into your browser:</p>
+            <div class="activation-link">{{ url_link }}</div>
+
+            <!-- User Information -->
+            <div class="user-info">
+                <h3>Your Account Details</h3>
+                <p><strong>Role:</strong> User</p>
+                {% if not is_sso_exists %}
+                <p><strong>Temporary Password:</strong> <code style="background-color: #e9ecef; padding: 2px 6px; border-radius: 3px; font-family: monospace;">{{ password }}</code></p>
+                {% endif %}
+                {% if organization_name %}
+                <p><strong>Organization:</strong> {{ organization_name }}</p>
+                {% endif %}
+                {% if project_name %}
+                <p><strong>AI Agent:</strong> {{ project_name }}</p>
+                {% endif %}
+                {% if invited_by %}
+                <p><strong>Invited by:</strong> {{ invited_by }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Warning Box -->
+            <div class="warning-box">
+                <strong>⚠️ Important:</strong> This invitation link will expire in <strong>7 days</strong>. 
+                Please activate your account as soon as possible.
+            </div>
+
+            <p>Once you activate your account, you'll be able to:</p>
+            <ul>
+                <li>Communicate with specific AI team members</li>
+                <li>Participate in organization-wide conversations</li>
+                <li>Track your current and past conversations</li>
+                <li>Access insights and responses personalized to your organization</li>
+            </ul>
+            
+            {% else %}
+            <!-- AI Agent Assignment -->
+            <p>Great news! You've been assigned an AI agent - <strong>{{ project_name }}</strong> by {{ invited_by }}.</p>
+            
+            <p>To start doing the conversation with that AI agent, click on the button below:</p>
+
+            <!-- Start Conversation Button -->
+            <div class="activation-button">
+                <a href="{{ url_link }}" class="btn">Start Conversation</a>
+            </div>
+
+            <!-- Manual Link -->
+            <p>If the button doesn't work, you can copy and paste this link into your browser:</p>
+            <div class="activation-link">{{ url_link }}</div>
+            
+            {% endif %}
+
+            <p>If you have any questions or need assistance, please don't hesitate to contact our support team.</p>
+            
+            <p>We're excited to have you on board!</p>
+            
+            <p>Best regards,<br>
+            <strong>Ozoo.AI Team</strong></p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>This is an automated message. Please do not reply to this email.</p>
+            <p>If you didn't request this invitation, you can safely ignore this email.</p>
+            <p>© {% now "Y" %} Ozoo.AI. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

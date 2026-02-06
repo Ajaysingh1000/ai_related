@@ -1,0 +1,42 @@
+version: 0.2
+
+phases:
+  install:
+    # The 'runtime-versions' block for Docker has been removed.
+    commands:
+      - echo "Installing Docker Buildx plugin..."
+      - mkdir -p /usr/local/lib/docker/cli-plugins
+      # Using a recent stable version of buildx
+      - curl -sL https://github.com/docker/buildx/releases/download/v0.14.1/buildx-v0.14.1.linux-amd64 -o /usr/local/lib/docker/cli-plugins/docker-buildx
+      - chmod +x /usr/local/lib/docker/cli-plugins/docker-buildx
+      - docker buildx version
+      - docker buildx create --name mybuilder --use
+      - docker buildx inspect --bootstrap
+      - export DOCKER_BUILDKIT=1
+
+  pre_build:
+    commands:
+      - echo "Logging in to Amazon ECR..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - echo "Repository URI is $ECR_REPOSITORY_URI"
+      - echo "Source directory is $SOURCE_DIRECTORY"
+      - echo "Environment is $ENVIRONMENT"
+      - echo "Lambda function name is $LAMBDA_FUNCTION_NAME"
+
+  build:
+    commands:
+      - echo "Build started on $(date)"
+      - echo "Building and pushing the Docker image for linux/arm64..."
+      - cd $SOURCE_DIRECTORY
+      - ls -la
+      # Build and push in a single step with buildx
+      - docker buildx build --no-cache --provenance=false --platform linux/arm64  -f Dockerfile -t $ECR_REPOSITORY_URI:latest --build-arg ENVIRONMENT=$ENVIRONMENT --push .
+
+  post_build:
+    commands:
+      - echo "Build and push completed on $(date)"
+      - echo "Updating Lambda function $LAMBDA_FUNCTION_NAME..."
+      - aws lambda update-function-code --function-name $LAMBDA_FUNCTION_NAME --image-uri $ECR_REPOSITORY_URI:latest
+      - echo "Waiting for function update to complete..."
+      - aws lambda wait function-updated --function-name $LAMBDA_FUNCTION_NAME
+      - echo "Lambda function update completed successfully"

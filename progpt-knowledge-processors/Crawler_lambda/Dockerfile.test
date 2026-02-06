@@ -1,0 +1,88 @@
+# ---- Application Dockerfile ----
+# Use the pre-built base image from your private ECR repository.
+FROM 042585258896.dkr.ecr.ap-south-1.amazonaws.com/crawler/tesseract-playwright-base:latest
+
+# Set the final working directory for your Lambda function code.
+# /var/task is the default directory AWS Lambda uses.
+WORKDIR /var/task
+
+# Copy your Python requirements file.
+COPY requirements.txt .
+
+# Install Python dependencies, including the AWS Lambda Runtime Interface Client.
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir awslambdaric
+
+# Copy the rest of your application code into the container.
+COPY . .
+
+# Set the CMD for the Lambda handler.
+CMD [ "python", "-m", "awslambdaric", "app.lambda_handler" ]
+
+# FROM public.ecr.aws/lambda/python:3.10
+
+# # 1. Install all necessary dependencies in one go.
+# # - 'poppler-utils' provides the tools for pdf2image.
+# # - The rest are build-time tools for Tesseract.
+# RUN yum update -y && \
+#     yum groupinstall "Development Tools" -y && \
+#     yum install -y \
+#         poppler-utils \
+#         wget \
+#         tar \
+#         libstdc++ \
+#         autoconf \
+#         automake \
+#         libtool \
+#         autoconf-archive \
+#         pkg-config \
+#         libjpeg-devel \
+#         libpng-devel \
+#         libtiff-devel \
+#         zlib-devel
+
+# # 2. Set a working directory for the entire build process.
+# WORKDIR /opt
+
+# # 3. Build and install Leptonica & Tesseract.
+# RUN \
+#     echo "--- Building Leptonica ---" && \
+#     wget http://www.leptonica.org/source/leptonica-1.82.0.tar.gz && \
+#     tar -zxvf leptonica-1.82.0.tar.gz && \
+#     cd leptonica-1.82.0 && ./configure && make -j$(nproc) && make install && cd .. && \
+#     \
+#     echo "--- Building Tesseract ---" && \
+#     wget https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.2.0.tar.gz -O tesseract-5.2.0.tar.gz && \
+#     tar -zxvf tesseract-5.2.0.tar.gz && \
+#     cd tesseract-5.2.0 && \
+#     ./autogen.sh && \
+#     export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && \
+#     ./configure && make -j$(nproc) && make install && /sbin/ldconfig
+
+# # 4. --- THIS IS THE FIX ---
+# #    Download the English language data and place it in the TESSDATA directory.
+# RUN mkdir -p /usr/local/share/tessdata/ && \
+#     wget https://github.com/tesseract-ocr/tessdata/raw/4.1.0/eng.traineddata -O /usr/local/share/tessdata/eng.traineddata
+
+# # 5. Clean up build artifacts to reduce image size.
+# RUN rm -rf /opt/*
+
+# # 6. Set environment variables for the Lambda runtime.
+# ENV TESSDATA_PREFIX=/usr/local/share/tessdata/
+# ENV LD_LIBRARY_PATH=/usr/local/lib:${LAMBDA_RUNTIME_DIR}/lib
+# ENV PATH=/usr/local/bin:${LAMBDA_RUNTIME_DIR}/bin:${PATH}
+
+# # 7. Copy application files and install Python dependencies.
+# WORKDIR ${LAMBDA_TASK_ROOT}
+# COPY requirements.txt .
+# RUN python3.10 -m pip install --upgrade pip && \
+#     python3.10 -m pip install -r requirements.txt
+
+# RUN playwright install --with-deps chromium
+
+
+# COPY . .
+
+# # 8. Set the CMD for the Lambda handler.
+# CMD ["app.lambda_handler"]
